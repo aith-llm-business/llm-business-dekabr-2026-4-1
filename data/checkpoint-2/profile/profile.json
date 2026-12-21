@@ -1,0 +1,879 @@
+{
+  "version": "test-01",
+  "test_only": true,
+  "initialized_at": "2026-06-01T10:00:00+03:00",
+  "synthetic_tables": [
+    "customers",
+    "projects",
+    "contracts"
+  ],
+  "fields": {
+    "company.name": {
+      "value": "ООО «Тестовая компания 01»",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "company.inn": {
+      "value": "0000000000",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "company.category": {
+      "value": "Микропредприятие",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "competencies.activities": {
+      "value": "Анализ и консалтинг. Бизнес-анализ и системный анализ, обследование систем, аудит архитектуры и рекомендации по модернизации. Проектирование систем, архитектуры, пользовательского опыта и интерфейсов.\nРазработка и сопровождение. Серверные и клиентские приложения, веб-приложения, порталы, личные кабинеты, мобильные и кроссплатформенные приложения. Микросервисная архитектура. Доработка, развитие и сопровождение систем. Тестирование, включая автоматизированное и нагрузочное.\nИнтеграция. Интеграция систем и внешних сервисов, разработка интеграционных платформ и сервисных шин, обмен данными.\nДанные и аналитика. Сбор, обработка и нормализация данных. Разработка хранилищ данных, аналитических систем, интерактивных отчётов и панелей мониторинга.\nИскусственный интеллект. Машинное обучение, компьютерное зрение, генеративные модели, интеллектуальные агенты, чат-боты и генерация ответов с поиском по документам (RAG).\nИнфраструктура. Администрирование систем и баз данных. Развёртывание, настройка и сопровождение инфраструктуры. Автоматизация сборки, тестирования и развёртывания приложений (DevOps).\nАутстаффинг. Предоставление специалистов заказчику.\nОтраслевая экспертиза. Автомобильная промышленность и дилерские сети, банковский и финансовый сектор, негосударственное пенсионное обеспечение, транспорт и логистика.",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "competencies.technologies": {
+      "value": "Java, JavaScript, TypeScript, Go, Python, Swift, Objective-C, Spring, Node.js, FastAPI, Flask, React, Vue.js, JSF, React Native. Oracle Database, PostgreSQL, Microsoft SQL Server, MongoDB, Redis, PostGIS, Apache Kafka, RabbitMQ, NATS, GraphQL, gRPC, OpenAPI, Swagger. Docker, Docker Compose, Kubernetes, Jenkins, Git, Nginx, Keycloak, ELK Stack, Zabbix, Prometheus, Grafana, Pentaho, NumPy, AutoGluon, Detectron2.",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "experience.history": {
+      "value": "Все договоры заключали напрямую с заказчиками. Сроки и другие условия соблюдали. Претензий, рекламаций, неустоек и судебных разбирательств не было.",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    }
+  },
+  "characteristics": {
+    "company.workflow": {
+      "value": "Используем «Контур.Диадок» и квалифицированную электронную подпись. Готовы подключиться к другим операторам.",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "company.registration": {
+      "value": "Зарегистрированы в Едином реестре участников закупок (ЕРУЗ).",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "company.platforms": {
+      "value": "«Росэлторг», «Сбербанк-АСТ» («Сбер А»), «РТС-тендер», «ТЭК-Торг», ЭТП Газпромбанка, «ЗаказРФ», Российский аукционный дом (РАД), ETPRF.RU, Bidzaar.",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    }
+  },
+  "tables": {
+    "okved": [
+      {
+        "okved.code": {
+          "value": "62.01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "okved.name": {
+          "value": "Разработка компьютерного программного обеспечения",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "okved.code": {
+          "value": "62.02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "okved.name": {
+          "value": "Деятельность консультативная и работы в области компьютерных технологий",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "okved.code": {
+          "value": "62.03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "okved.name": {
+          "value": "Деятельность по управлению компьютерным оборудованием",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "okved.code": {
+          "value": "62.09",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "okved.name": {
+          "value": "Деятельность, связанная с использованием вычислительной техники и информационных технологий, прочая",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "okved.code": {
+          "value": "63.11",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "okved.name": {
+          "value": "Деятельность по обработке данных, предоставление услуг по размещению информации и связанная с этим деятельность",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    ],
+    "licenses": [],
+    "certificates": [],
+    "partners": [],
+    "customers": [
+      {
+        "customers.id": {
+          "value": "C01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.name": {
+          "value": "Условный заказчик 01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.industry": {
+          "value": "Региональное управление транспортом",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.inn": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "customers.id": {
+          "value": "C02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.name": {
+          "value": "Условный заказчик 02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.industry": {
+          "value": "Городское водоснабжение",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.inn": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "customers.id": {
+          "value": "C03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.name": {
+          "value": "Условный заказчик 03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.industry": {
+          "value": "Обслуживание автопарков",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.inn": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "customers.id": {
+          "value": "C04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.name": {
+          "value": "Условный заказчик 04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.industry": {
+          "value": "Архивное дело",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "customers.inn": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "projects.id": {
+          "value": "P01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Мониторинг региональных маршрутов",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "Разработали государственную информационную систему мониторинга пассажирских перевозок. Подключили 24 перевозчика, добавили карту маршрутов и отчёты об отклонениях от расписания.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "Java, PostgreSQL, PostGIS, React",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2021-02-01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": "2023-10-31",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "Завершён",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "projects.id": {
+          "value": "P02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Диспетчеризация аварийных работ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "Внедрили систему регистрации аварий водопроводной сети для города с населением 620 тысяч человек. Реализовали назначение бригад, отслеживание заявок на карте и контроль сроков восстановления.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "Python, PostgreSQL, PostGIS, Vue.js",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2023-02-01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": "2024-06-28",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "Завершён",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "projects.id": {
+          "value": "P03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Учёт ремонта автомобилей",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "Доработали конфигурацию 1С для учёта запасных частей и ремонта автомобилей в восьми сервисных центрах. Настроили обмен с системой заявок.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "1С:Предприятие 8.3, HTTP, JSON",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2024-02-12",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": "2024-12-20",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "Завершён",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "projects.id": {
+          "value": "P04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Оцифровка архивных описей",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "Разработали сервис распознавания машинописных описей и проверки полей оператором. Передали заказчику сервис и результаты обработки 18 тысяч листов.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "Python, OpenCV, PostgreSQL",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2019-03-01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": "2019-11-29",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "Завершён",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "projects.id": {
+          "value": "P05",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Аналитика пассажиропотока",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "Подготовили модель данных и прототип отчёта. Интеграция с источниками поездок продолжается.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "Python, Apache Kafka, PostgreSQL",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2026-03-02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "В работе",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "projects.id": {
+          "value": "P06",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.customer_id": {
+          "value": "C03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.name": {
+          "value": "Пилот прогноза загрузки мастерских",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.description": {
+          "value": "За счёт исполнителя подготовили и показали заказчику прототип прогноза загрузки двух мастерских. Отдельный договор не заключали.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.technologies": {
+          "value": "Python, AutoGluon",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.start": {
+          "value": "2025-03-03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.end": {
+          "value": "2025-04-25",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.status": {
+          "value": "Завершён",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "projects.url": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    ],
+    "contracts": [
+      {
+        "contracts.id": {
+          "value": "D01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-01/21",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Создание государственной информационной системы мониторинга региональных перевозок",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Введена в эксплуатацию первая версия системы. Подключены 24 перевозчика.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2021-01-25",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": "2022-05-31",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполнен",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": 10400000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 12480000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": 10400000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 12480000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "№ 44-ФЗ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": "Отсутствуют",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "contracts.id": {
+          "value": "D02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-02/22",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Развитие картографического модуля и отчётности государственной информационной системы мониторинга перевозок",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Добавлены карта маршрутов и отчёты об отклонениях от расписания.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2022-08-15",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": "2023-10-31",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполнен",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": 4800000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 4800000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": 4800000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 4800000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "№ 44-ФЗ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": "Отсутствуют",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "contracts.id": {
+          "value": "D03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-03/23",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Разработка и внедрение диспетчерской системы аварийно-восстановительных работ водоканала",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Введены в эксплуатацию журнал аварий, назначение бригад и контроль сроков восстановления.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2023-01-19",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": "2024-06-28",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполнен",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": 16000000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 19200000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": 16000000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 19200000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "№ 223-ФЗ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": "Отсутствуют",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": "Универсальный передаточный документ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "contracts.id": {
+          "value": "D04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P03",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-04/24",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Доработка системы учёта ремонтов и запасных частей на платформе 1С",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Конфигурация и обмен с системой заявок внедрены в восьми центрах.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2024-02-06",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": "2024-12-20",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполнен",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 3600000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 3600000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "Иное",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": "Нет",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "contracts.id": {
+          "value": "D05",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P04",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-05/19",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Разработка программного обеспечения для распознавания архивных описей",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Переданы сервис распознавания и результаты проверки 18 тысяч листов.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2019-02-20",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": "2019-11-29",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполнен",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": 2100000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 2520000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": 2100000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 2520000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "Иное",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": "Отсутствуют",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      {
+        "contracts.id": {
+          "value": "D06",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P05",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.number": {
+          "value": "ТЕСТ-06/26",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.subject": {
+          "value": "Разработка аналитической системы пассажиропотока",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.result": {
+          "value": "Подготовлен прототип. На дату фиксации профиля заказчик работы не принимал.",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.signed": {
+          "value": "2026-02-20",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.completed": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.status": {
+          "value": "Исполняется",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_net": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.price_gross": {
+          "value": 8700000,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_net": {
+          "value": 0,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.accepted_gross": {
+          "value": 0,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.basis": {
+          "value": "№ 44-ФЗ",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.registry_number": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.violations": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_kind": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.acceptance_copy": {
+          "value": null,
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    ]
+  },
+  "completeness": {
+    "okved": {
+      "value": "Указаны частично",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "licenses": {
+      "value": "Отсутствуют",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "certificates": {
+      "value": "Нет данных",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "partners": {
+      "value": "Отсутствуют",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    },
+    "experience": {
+      "value": "Указаны частично",
+      "changed_at": "2026-06-01T10:00:00+03:00"
+    }
+  }
+}
