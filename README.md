@@ -33,5 +33,5 @@
 - [Бизнес-правила](docs/business-rules.md) определяют отбор и оценку закупок. [Сценарии приёмки](docs/acceptance-scenarios.md) содержат ожидаемые результаты для [проверки приложения](docs/architecture/testing.md).
 - [Архитектурный обзор](docs/architecture-inception-canvas.md#7-архитектурные-решения) содержит ссылки на технические решения по каждому модулю.
 - В [примере проверки опыта](docs/dialogue-example.md) разобран ответ по документам закупки и сведениям о договорах компании.
-- Для [чекпоинта 2](docs/checkpoint-2.md) подготовлены [методика проверки сборки контекста](docs/architecture/context-evaluation.md) и [документы шести закупок](data/checkpoint-2/README.md). Локальную копию данных можно проверить командой `python3 data/checkpoint-2/check_documents.py`.
+- Для [чекпоинта 2](docs/checkpoint-2.md) подготовлены [методика проверки сборки контекста](docs/architecture/context-evaluation.md), [документы шести закупок](data/checkpoint-2/README.md), [профиль компании](data/checkpoint-2/profile/README.md) и [18 вопросов с эталонами](data/checkpoint-2/cases/README.md). [Инструкция по проверке данных](data/checkpoint-2/cases/README.md#проверка-и-утверждение) содержит команды для локального запуска.
 - В [памятке по Контур.Закупкам](docs/kontur-zakupki/README.md) описаны запросы и ограничения сохранённой спецификации.
