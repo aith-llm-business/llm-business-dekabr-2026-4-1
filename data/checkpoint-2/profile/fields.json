@@ -1,0 +1,105 @@
+{
+  "fields": {
+    "company.name": "Наименование компании",
+    "company.inn": "Идентификационный номер налогоплательщика (ИНН)",
+    "company.category": "Категория предприятия по реестру МСП",
+    "competencies.activities": "Направления деятельности и компетенции",
+    "competencies.technologies": "Технологии и программные продукты",
+    "experience.history": "Общая история исполнения договоров"
+  },
+  "characteristics": {
+    "company.workflow": "Документооборот",
+    "company.registration": "Регистрация",
+    "company.platforms": "Аккредитация на площадках"
+  },
+  "tables": {
+    "okved": {
+      "name": "Коды ОКВЭД",
+      "columns": {
+        "okved.code": "Код ОКВЭД",
+        "okved.name": "Наименование вида деятельности"
+      }
+    },
+    "licenses": {
+      "name": "Лицензии на виды деятельности",
+      "columns": {
+        "licenses.name": "Название лицензии",
+        "licenses.issuer": "Выдавший орган",
+        "licenses.number": "Регистрационный номер",
+        "licenses.issued": "Дата выдачи",
+        "licenses.expires": "Срок действия",
+        "licenses.scope": "Разрешённые виды работ и ограничения",
+        "licenses.status": "Статус лицензии",
+        "licenses.checked": "Дата проверки",
+        "licenses.suspended_scope": "Виды работ, на которые распространяется приостановка"
+      }
+    },
+    "certificates": {
+      "name": "Сертификаты компании",
+      "columns": {
+        "certificates.name": "Название сертификата или стандарта",
+        "certificates.issuer": "Выдавший орган",
+        "certificates.number": "Номер сертификата",
+        "certificates.issued": "Дата выдачи",
+        "certificates.expires": "Срок действия",
+        "certificates.scope": "Область сертификации"
+      }
+    },
+    "partners": {
+      "name": "Партнёрские статусы",
+      "columns": {
+        "partners.issuer": "Компания, присвоившая статус",
+        "partners.name": "Наименование партнёрского статуса",
+        "partners.level": "Уровень партнёрства",
+        "partners.issued": "Дата присвоения",
+        "partners.expires": "Срок действия"
+      }
+    },
+    "customers": {
+      "name": "Заказчики",
+      "columns": {
+        "customers.id": "Код заказчика",
+        "customers.name": "Наименование заказчика",
+        "customers.industry": "Отрасль деятельности",
+        "customers.inn": "ИНН заказчика"
+      }
+    },
+    "projects": {
+      "name": "Проекты",
+      "columns": {
+        "projects.id": "Код проекта",
+        "projects.customer_id": "Код заказчика",
+        "projects.name": "Наименование проекта",
+        "projects.description": "Описание проекта и выполненных работ",
+        "projects.technologies": "Использованные технологии",
+        "projects.start": "Дата начала",
+        "projects.end": "Дата завершения",
+        "projects.status": "Статус проекта",
+        "projects.url": "Ссылка на результат"
+      }
+    },
+    "contracts": {
+      "name": "Договоры",
+      "columns": {
+        "contracts.id": "Код договора",
+        "contracts.project_id": "Код проекта",
+        "contracts.number": "Номер договора",
+        "contracts.subject": "Предмет договора",
+        "contracts.result": "Результат работ",
+        "contracts.signed": "Дата заключения",
+        "contracts.completed": "Дата завершения исполнения",
+        "contracts.status": "Статус договора",
+        "contracts.price_net": "Цена договора без НДС",
+        "contracts.price_gross": "Цена договора с НДС",
+        "contracts.accepted_net": "Стоимость принятых работ без НДС",
+        "contracts.accepted_gross": "Стоимость принятых работ с НДС",
+        "contracts.basis": "Основание заключения",
+        "contracts.registry_number": "Реестровый номер в ЕИС",
+        "contracts.violations": "Нарушения обязательств",
+        "contracts.copy": "Наличие копии договора",
+        "contracts.acceptance_kind": "Вид итогового документа о приёмке",
+        "contracts.acceptance_copy": "Наличие копии итогового документа о приёмке"
+      }
+    }
+  }
+}
