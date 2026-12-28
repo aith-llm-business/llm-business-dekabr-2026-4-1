@@ -1,0 +1,241 @@
+{
+  "quantile_method": "numpy.percentile(method='linear')",
+  "p95_reliability": "Низкая при менее чем 20 измеренных запусках на модель.",
+  "expected_monthly_solved": 100,
+  "load_assumption": "Учебное допущение для сравнения: 100 решённых задач в месяц. В материалах checkpoint-1 описан процесс, но не зафиксирован числовой объём задач, поэтому это не бизнес-прогноз и не результат измерения. Перед реальным пилотом нагрузку нужно согласовать с командой и собственником.",
+  "currency": "RUB",
+  "models": {
+    "cheap-api": {
+      "label": "Claude Haiku 5.5 через Disputa",
+      "provider": "Disputa; базовая модель Anthropic",
+      "model_version": "claude-haiku-5-5",
+      "runs": 18,
+      "solved": 13,
+      "errors": 0,
+      "metrics": {
+        "duration_ms": {
+          "p50": 7849.101500000001,
+          "p90": 9687.829600000001,
+          "p95": 9978.572599999998,
+          "n": 18,
+          "missing": 0
+        },
+        "input_tokens": {
+          "p50": 9215.5,
+          "p90": 10266.400000000001,
+          "p95": 11085.099999999999,
+          "n": 18,
+          "missing": 0
+        },
+        "output_tokens": {
+          "p50": 1413.0,
+          "p90": 1955.9,
+          "p95": 1975.45,
+          "n": 18,
+          "missing": 0
+        },
+        "total_tokens": {
+          "p50": 10835.5,
+          "p90": 12245.300000000001,
+          "p95": 13073.199999999999,
+          "n": 18,
+          "missing": 0
+        }
+      },
+      "cost_complete": true,
+      "total_cost": 2.39587683786,
+      "variable_cost_per_solved": 0.18429821829692308,
+      "fixed_monthly_cost": 0,
+      "monthly_budget": 18.429821829692308,
+      "full_monthly_cost_per_solved": 0.18429821829692308,
+      "currency": "RUB",
+      "pricing_source_url": "https://www.anthropic.com/claude-haiku-5-5",
+      "pricing_checked_at": "2026-12-28",
+      "cost_incomplete_note": null,
+      "cost_basis": "Тарифный расчёт по usage, потому что provider cost в ответах отсутствует; это справочная, а не подтверждённая Disputa стоимость."
+    },
+    "strong-api": {
+      "label": "Claude Sonnet 5.5 через Disputa",
+      "provider": "Disputa; базовая модель Anthropic",
+      "model_version": "claude-sonnet-5-5",
+      "runs": 18,
+      "solved": 14,
+      "errors": 0,
+      "metrics": {
+        "duration_ms": {
+          "p50": 12401.391,
+          "p90": 14887.216600000002,
+          "p95": 15998.147299999997,
+          "n": 18,
+          "missing": 0
+        },
+        "input_tokens": {
+          "p50": 7802.0,
+          "p90": 10285.800000000001,
+          "p95": 10640.9,
+          "n": 18,
+          "missing": 0
+        },
+        "output_tokens": {
+          "p50": 1477.0,
+          "p90": 1876.5000000000002,
+          "p95": 2029.4999999999998,
+          "n": 18,
+          "missing": 0
+        },
+        "total_tokens": {
+          "p50": 9363.0,
+          "p90": 12008.1,
+          "p95": 12128.3,
+          "n": 18,
+          "missing": 0
+        }
+      },
+      "cost_complete": true,
+      "total_cost": 45.4942320084,
+      "variable_cost_per_solved": 3.2495880005999997,
+      "fixed_monthly_cost": 0,
+      "monthly_budget": 324.95880006,
+      "full_monthly_cost_per_solved": 3.2495880005999997,
+      "currency": "RUB",
+      "pricing_source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "pricing_checked_at": "2026-12-28",
+      "cost_incomplete_note": null,
+      "cost_basis": "Тарифный расчёт по usage, потому что provider cost в ответах отсутствует; это справочная, а не подтверждённая Disputa стоимость."
+    },
+    "open-weight": {
+      "label": "OpenAI GPT-OSS 20B через Disputa",
+      "provider": "Disputa; backend и квантование требуют проверки",
+      "model_version": "openai/gpt-oss-20b",
+      "runs": 18,
+      "solved": 5,
+      "errors": 0,
+      "metrics": {
+        "duration_ms": {
+          "p50": 6053.96,
+          "p90": 8663.5212,
+          "p95": 9424.205699999997,
+          "n": 18,
+          "missing": 0
+        },
+        "input_tokens": {
+          "p50": 4717.5,
+          "p90": 5754.200000000001,
+          "p95": 6239.899999999999,
+          "n": 18,
+          "missing": 0
+        },
+        "output_tokens": {
+          "p50": 2425.0,
+          "p90": 3068.2000000000003,
+          "p95": 3308.65,
+          "n": 18,
+          "missing": 0
+        },
+        "total_tokens": {
+          "p50": 7225.0,
+          "p90": 8339.6,
+          "p95": 8787.749999999998,
+          "n": 18,
+          "missing": 0
+        }
+      },
+      "cost_complete": true,
+      "total_cost": 2.06971606683,
+      "variable_cost_per_solved": 0.413943213366,
+      "fixed_monthly_cost": 0,
+      "monthly_budget": 41.3943213366,
+      "full_monthly_cost_per_solved": 0.413943213366,
+      "currency": "RUB",
+      "pricing_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-20b/endpoints",
+      "pricing_checked_at": "2026-12-28",
+      "cost_incomplete_note": null,
+      "cost_basis": "Сумма provider_reported_cost всех 36 вызовов полного набора — 0,02522635 USD; пересчёт в RUB по курсу ЦБ 82,0458. Экран Disputa подтверждает USD и соответствие списаниям провайдера. Его общие 0,027 USD и 38 вызовов включают smoke и в расчёт полного набора не входят."
+    }
+  },
+  "pricing_methodology": {
+    "status": "provider_actual_for_gpt_oss_and_public_reference_for_claude",
+    "source_currency": "USD",
+    "usd_rub_rate": 82.0458,
+    "rate_date": "2026-12-25",
+    "rate_source_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=25/12/2026",
+    "formula": "Стоимость RUB = стоимость USD × 82.0458; это применяется и к справочным тарифам, и к фактическим provider cost.",
+    "scope": "Для GPT-OSS используется сумма фактических provider_reported_cost всех 36 вызовов полного набора: 0,02522635 USD. Валюта USD и соответствие списаниям провайдера подтверждены экраном Disputa, переданным пользователем 28 декабря 2026 года. Общая сумма на экране включает smoke и не подставляется в полный набор. Для Claude provider cost отсутствует, поэтому используются справочные публичные тарифы Anthropic, а не подтверждённые тарифные списания Disputa. Backend Disputa для GPT-OSS не зафиксирован; справочный endpoint DeepInfra сохранён только как fallback при отсутствии provider cost."
+  },
+  "cost_example": {
+    "run_id": "cheap-api:03.1",
+    "model_id": "cheap-api",
+    "label": "Claude Haiku 5.5 через Disputa",
+    "calls": [
+      {
+        "stage": "plan",
+        "input_tokens": 2244,
+        "cached_input_tokens": 0,
+        "output_tokens": 154,
+        "regular_input_tokens": 2244,
+        "cost": 0.02472860412
+      },
+      {
+        "stage": "answer",
+        "input_tokens": 8770,
+        "cached_input_tokens": 0,
+        "output_tokens": 1841,
+        "regular_input_tokens": 8770,
+        "cost": 0.14747732549999998
+      }
+    ],
+    "call_count": 2,
+    "retries": 0,
+    "pricing_per_million": {
+      "input_per_million": 8.20458,
+      "cached_input_per_million": 0.820458,
+      "output_per_million": 41.0229
+    },
+    "external_cost": 0,
+    "total_cost": 0.17220592961999998,
+    "currency": "RUB"
+  },
+  "server": {
+    "label": "LEGEND-A Office 48, 1 × NVIDIA RTX 6000 Ada 48 ГБ, GPT-OSS 20B — расчётный сценарий",
+    "source_model": "open-weight",
+    "success_rate": 0.2777777777777778,
+    "fixed_parts": {
+      "amortization": 63888.88888888889,
+      "hosting": 0,
+      "maintenance": 0,
+      "other": 0
+    },
+    "fixed_monthly_cost": 63888.88888888889,
+    "energy_variable_cost_per_solved": 0.32039999999999996,
+    "variable_cost_per_solved": 0.32039999999999996,
+    "capacity_solved_per_month": 8400,
+    "monthly_budget_at_expected_load": 63920.92888888889,
+    "full_monthly_cost_per_solved_at_expected_load": 639.2092888888889,
+    "expected_load_within_capacity": true,
+    "currency": "RUB",
+    "sources": {
+      "hardware_source_url": "https://legend-a.ru/en/servers/",
+      "hardware_specs_source_url": "https://www.nvidia.com/en-us/products/workstations/rtx-6000/",
+      "model_source_url": "https://huggingface.co/openai/gpt-oss-20b",
+      "model_config_source_url": "https://huggingface.co/openai/gpt-oss-20b/raw/main/config.json",
+      "vllm_source_url": "https://cookbook.openai.com/articles/gpt-oss/run-vllm",
+      "benchmark_source_url": "https://bizon-tech.com/gpu-benchmarks/NVIDIA-RTX-4090-vs-NVIDIA-RTX-6000-Ada/637vs640",
+      "benchmark_status": "published_same_model_and_gpu_not_a_local_pipeline_benchmark",
+      "electricity_source_url": "https://gogov.ru/articles/electricity-tariffs-oct26",
+      "prices_checked_at": "2026-12-25",
+      "memory_assumption": "OpenAI GPT-OSS 20B, опубликованная MXFP4-версия, revision 6cee5e81ee83917806bbde320786a8fb61efebee, один worker и контекст 8192 токена. Индекс весов содержит 13761264768 байт = 12,816177 GiB. По config.json: 24 слоя, 8 KV heads, head_dim=64. Консервативно считаем KV-cache BF16/FP16 для всех слоёв без экономии на sliding attention: 2 × 24 × 8 × 64 × 2 байта = 49152 байта/токен; при 8192 токенах — 0,375 GiB на worker. Резерв 4 GiB на непокрытые квантованием тензоры, активации, CUDA graphs и runtime. Итого примерно 17,191177 GiB, что меньше номинальных 48 ГБ GPU. Официальная карточка также указывает запуск GPT-OSS 20B в пределах 16 ГБ памяти, но наш сценарий добавляет отдельный консервативный резерв. Совместимость MXFP4, фактический расход VRAM и отсутствие OOM на RTX 6000 Ada не измерены; перед эксплуатацией требуется smoke с закреплённой revision и проверка nvidia-smi. BGE-M3 предполагается на CPU и не входит в VRAM.",
+      "capacity_assumption": "Опубликованный benchmark BIZON для той же OpenAI GPT-OSS 20B FP4 на одной RTX 6000 Ada указывает 88 выходных токенов/с. При наблюдаемых в API-наборе p50=2425 и p95=3308,65 выходных токенов на полный запуск чистая генерация заняла бы ориентировочно 27,6 и 37,6 с соответственно. 60 секунд — консервативное плановое допущение, оставляющее время на prefill двух вызовов, локальный поиск и сборку контекста; это не измеренная длительность нашего пайплайна. Доля успеха s=5/18=0,277778 берётся из подтверждённого API-прогона open-weight; качество локального backend отдельно не измерялось. При 720 ч/мес, одном worker и целевой загрузке 0,7 предел равен floor(720 × 3600 × 0,7 / 60) = 30240 попыток/мес или floor(30240 × 5/18) = 8400 решённых задач/мес. Это расчётная, а не фактическая мощность. Параллельные workers потребуют отдельного пересчёта VRAM и проверки деградации latency.",
+      "power_assumption": "0,6 кВт — оценка средней мощности всей станции на входе из сети при активной обработке, включая GPU, CPU, RAM, накопители, вентиляторы и потери БП. Это не TDP GPU и не номинал БП; для GPT-OSS 20B значение не измерено и должно быть заменено показаниями ваттметра.",
+      "electricity_assumption": "8,90 RUB/кВт·ч — основной московский бытовой одноставочный тариф с 1 октября по 31 декабря 2026 года, использованный только как учебный proxy. Это не подтверждённый тариф коммерческого потребителя; перед эксплуатацией нужна ставка из договора офиса или ЦОД.",
+      "fixed_cost_assumption": "2 300 000 RUB — ранее зафиксированный ориентир поставщика для базового оборудования LEGEND-A Office 48 с НДС 22%; страница проверена 25 декабря 2026 года. Это не счёт и не подтверждение наличия. Срок службы 36 месяцев — учётное допущение. Размещение в существующем офисе без дополнительной аренды; труд администратора, охлаждение, ИБП, резервное копирование, запасные части, доставка и интеграция не включены. Нулевые hosting и maintenance не означают бесплатную эксплуатацию."
+    },
+    "intersections": []
+  },
+  "pilot_recommendation": {
+    "model_id": "cheap-api",
+    "deployment": "API через Disputa",
+    "rationale": "Это самый дешёвый полный вариант: 18,43 RUB/мес при 100 решённых задачах, 13/18 решённых, p50 ожидания 7,849 с и p95 9,979 с. GPT-OSS API по фактическим списаниям стоит 41,39 RUB/мес, быстрее (p50 6,054 с), но решает только 5/18. Strong-api решает 14/18, однако по справочному тарифу стоит 324,96 RUB/мес и имеет p50 12,401 с. Расчётный серверный сценарий требует 63920,93 RUB/мес и не пересекает ни один API-вариант в пределах своей мощности. Поэтому для пилота выбран cheap-api; при недостаточном качестве следующим кандидатом является strong-api, а не покупка сервера.",
+    "review_condition": "При текущих тарифах и допущениях сервер не пересекает cheap-api, strong-api или GPT-OSS API в пределах расчётной мощности 8400 решённых задач/мес., поэтому одна только нагрузка в этом диапазоне выбор не меняет. При превышении 8400 нужен новый сценарий с дополнительными мощностями. Решение также нужно пересмотреть при изменении тарифов, нагрузки, качества моделей или требований ко времени ожидания."
+  },
+  "issues": []
+}

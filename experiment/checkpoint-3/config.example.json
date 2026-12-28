@@ -1,0 +1,93 @@
+{
+  "template": true,
+  "_instructions": "Скопируйте в config.json, удалите template, задайте точные версии, тарифы в RUB за миллион токенов, даты и источники. Нулевые цены здесь являются заполнителями.",
+  "currency": "RUB",
+  "expected_monthly_solved": 100,
+  "load_assumption": "Замените: число закупок в месяц × среднее число вопросов с учётом доли решённых задач.",
+  "models": [
+    {
+      "id": "cheap-api",
+      "label": "Недорогая API-модель — указать версию",
+      "provider": "указать-провайдера",
+      "model": "указать-точную-версию",
+      "base_url": "https://api.example.com/v1",
+      "api_key_env": "TENDERCHAT_CHEAP_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 1024
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing": {
+        "input_per_million": 0,
+        "cached_input_per_million": 0,
+        "output_per_million": 0
+      },
+      "pricing_source_url": "https://example.com/replace-with-official-pricing",
+      "pricing_checked_at": "YYYY-MM-DD",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "strong-api",
+      "label": "Сильная API-модель — указать версию",
+      "provider": "указать-провайдера",
+      "model": "указать-точную-версию",
+      "base_url": "https://api.example.com/v1",
+      "api_key_env": "TENDERCHAT_STRONG_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 1024
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing": {
+        "input_per_million": 0,
+        "cached_input_per_million": 0,
+        "output_per_million": 0
+      },
+      "pricing_source_url": "https://example.com/replace-with-official-pricing",
+      "pricing_checked_at": "YYYY-MM-DD",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "open-weight",
+      "label": "Открытая модель — указать версию",
+      "provider": "указать-провайдера",
+      "model": "указать-точную-версию",
+      "base_url": "https://api.example.com/v1",
+      "api_key_env": "TENDERCHAT_OPEN_WEIGHT_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 1024
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing": {
+        "input_per_million": 0,
+        "cached_input_per_million": 0,
+        "output_per_million": 0
+      },
+      "pricing_source_url": "https://example.com/replace-with-official-pricing",
+      "pricing_checked_at": "YYYY-MM-DD",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0,
+      "weights_url": "https://example.com/replace-with-model-weights",
+      "license_url": "https://example.com/replace-with-license",
+      "self_hosting_terms_checked_at": "YYYY-MM-DD"
+    }
+  ]
+}

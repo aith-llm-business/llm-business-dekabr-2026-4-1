@@ -1,0 +1,239 @@
+{
+  "currency": "RUB",
+  "expected_monthly_solved": 100,
+  "load_assumption": "Учебное допущение для сравнения: 100 решённых задач в месяц. В материалах checkpoint-1 описан процесс, но не зафиксирован числовой объём задач, поэтому это не бизнес-прогноз и не результат измерения. Перед реальным пилотом нагрузку нужно согласовать с командой и собственником.",
+  "pilot_recommendation": {
+    "model_id": "cheap-api",
+    "deployment": "API через Disputa",
+    "rationale": "Это самый дешёвый полный вариант: 18,43 RUB/мес при 100 решённых задачах, 13/18 решённых, p50 ожидания 7,849 с и p95 9,979 с. GPT-OSS API по фактическим списаниям стоит 41,39 RUB/мес, быстрее (p50 6,054 с), но решает только 5/18. Strong-api решает 14/18, однако по справочному тарифу стоит 324,96 RUB/мес и имеет p50 12,401 с. Расчётный серверный сценарий требует 63920,93 RUB/мес и не пересекает ни один API-вариант в пределах своей мощности. Поэтому для пилота выбран cheap-api; при недостаточном качестве следующим кандидатом является strong-api, а не покупка сервера.",
+    "review_condition": "При текущих тарифах и допущениях сервер не пересекает cheap-api, strong-api или GPT-OSS API в пределах расчётной мощности 8400 решённых задач/мес., поэтому одна только нагрузка в этом диапазоне выбор не меняет. При превышении 8400 нужен новый сценарий с дополнительными мощностями. Решение также нужно пересмотреть при изменении тарифов, нагрузки, качества моделей или требований ко времени ожидания."
+  },
+  "api_documentation_url": "https://disputa.ru/docs/student/models",
+  "pricing_methodology": {
+    "status": "provider_actual_for_gpt_oss_and_public_reference_for_claude",
+    "source_currency": "USD",
+    "usd_rub_rate": 82.0458,
+    "rate_date": "2026-12-25",
+    "rate_source_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=25/12/2026",
+    "formula": "Стоимость RUB = стоимость USD × 82.0458; это применяется и к справочным тарифам, и к фактическим provider cost.",
+    "scope": "Для GPT-OSS используется сумма фактических provider_reported_cost всех 36 вызовов полного набора: 0,02522635 USD. Валюта USD и соответствие списаниям провайдера подтверждены экраном Disputa, переданным пользователем 28 декабря 2026 года. Общая сумма на экране включает smoke и не подставляется в полный набор. Для Claude provider cost отсутствует, поэтому используются справочные публичные тарифы Anthropic, а не подтверждённые тарифные списания Disputa. Backend Disputa для GPT-OSS не зафиксирован; справочный endpoint DeepInfra сохранён только как fallback при отсутствии provider cost."
+  },
+  "models": [
+    {
+      "id": "cheap-api",
+      "label": "Claude Haiku 5.5 через Disputa",
+      "provider": "Disputa; базовая модель Anthropic",
+      "model": "claude-haiku-5-5",
+      "base_url": "https://disputa.ru/api/llm/v1",
+      "api_key_env": "DISPUTA_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "plan_response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "tenderchat_plan",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "restrictions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "query",
+              "fields",
+              "restrictions"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "parameters": {
+        "max_tokens": 4096
+      },
+      "extra_body": {
+        "thinking": {"type": "disabled"}
+      },
+      "currency": "RUB",
+      "pricing_usd_per_million": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "pricing": {
+        "input_per_million": 8.20458,
+        "cached_input_per_million": 0.820458,
+        "output_per_million": 41.0229
+      },
+      "pricing_source_url": "https://www.anthropic.com/claude-haiku-5-5",
+      "pricing_checked_at": "2026-12-28",
+      "pricing_status": "Справочный тариф Anthropic для промптов до 100000 токенов, не подтверждённый тариф Disputa.",
+      "cost_basis": "Тарифный расчёт по usage, потому что provider cost в ответах отсутствует; это справочная, а не подтверждённая Disputa стоимость.",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "strong-api",
+      "label": "Claude Sonnet 5.5 через Disputa",
+      "provider": "Disputa; базовая модель Anthropic",
+      "model": "claude-sonnet-5-5",
+      "base_url": "https://disputa.ru/api/llm/v1",
+      "api_key_env": "DISPUTA_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "thinking_mode_note": "Disputa требует between_tools вместо disabled: рассуждения перед ответом нет, служебные блоки возможны только между вызовами инструментов.",
+      "plan_response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "tenderchat_plan",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "restrictions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "query",
+              "fields",
+              "restrictions"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "parameters": {
+        "max_tokens": 4096
+      },
+      "extra_body": {
+        "thinking": {"type": "between_tools"}
+      },
+      "currency": "RUB",
+      "pricing_usd_per_million": {
+        "input": 2,
+        "cached_input": 0.1,
+        "output": 10
+      },
+      "pricing": {
+        "input_per_million": 164.0916,
+        "cached_input_per_million": 8.20458,
+        "output_per_million": 820.458
+      },
+      "pricing_source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "pricing_checked_at": "2026-12-28",
+      "pricing_status": "Справочный тариф Anthropic, не подтверждённый тариф Disputa.",
+      "cost_basis": "Тарифный расчёт по usage, потому что provider cost в ответах отсутствует; это справочная, а не подтверждённая Disputa стоимость.",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "open-weight",
+      "label": "OpenAI GPT-OSS 20B через Disputa",
+      "provider": "Disputa; backend и квантование требуют проверки",
+      "model": "openai/gpt-oss-20b",
+      "base_url": "https://disputa.ru/api/llm/v1",
+      "api_key_env": "DISPUTA_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "plan_response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "tenderchat_plan",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "restrictions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "query",
+              "fields",
+              "restrictions"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "parameters": {
+        "max_tokens": 4096
+      },
+      "extra_body": {
+        "thinking": {"type": "disabled"}
+      },
+      "currency": "RUB",
+      "pricing_usd_per_million": {
+        "input": 0.03,
+        "cached_input": null,
+        "output": 0.14
+      },
+      "pricing": {
+        "input_per_million": 2.461374,
+        "cached_input_per_million": null,
+        "output_per_million": 11.486412
+      },
+      "pricing_source_url": "https://openrouter.ai/api/v1/models/openai/gpt-oss-20b/endpoints",
+      "pricing_checked_at": "2026-12-28",
+      "pricing_status": "Основная стоимость — фактические provider cost Disputa в USD. Справочный тариф DeepInfra BF16 через OpenRouter остаётся только fallback; backend Disputa не подтверждён.",
+      "provider_cost_currency": "USD",
+      "provider_cost_conversion_rate": 82.0458,
+      "cost_basis": "Сумма provider_reported_cost всех 36 вызовов полного набора — 0,02522635 USD; пересчёт в RUB по курсу ЦБ 82,0458. Экран Disputa подтверждает USD и соответствие списаниям провайдера. Его общие 0,027 USD и 38 вызовов включают smoke и в расчёт полного набора не входят.",
+      "reference_provider_endpoint": "deepinfra/bf16",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0,
+      "weights_url": "https://huggingface.co/openai/gpt-oss-20b",
+      "license_url": "https://huggingface.co/openai/gpt-oss-20b/raw/main/LICENSE",
+      "license": "Apache-2.0",
+      "self_hosting_terms_checked_at": "2026-12-28",
+      "self_hosting_note": "Опубликованные веса GPT-OSS 20B распространяются по Apache 2.0; по карточке модели MXFP4-вариант помещается в 16 ГБ памяти. Для итогового сравнения подготовлен server.gpt-oss-20b.json с revision 6cee5e81ee83917806bbde320786a8fb61efebee и форматом запуска MXFP4. Это расчётный сценарий без физического benchmark. Исходный server.json относится к Qwen3-32B-FP8 и с этой моделью несовместим."
+    }
+  ]
+}

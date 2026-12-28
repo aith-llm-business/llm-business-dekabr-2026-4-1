@@ -1,0 +1,183 @@
+{
+  "estimate_version": 2,
+  "status": "preliminary_extrapolation_not_for_final_report",
+  "api_calls_executed_for_this_estimate": 0,
+  "actual_disputa_tariffs_confirmed": false,
+  "source_smokes": [
+    {
+      "journal": ".cache/tenderchat/checkpoint-3/disputa-smoke-extra-body.jsonl",
+      "run_id": "cheap-api:15.1",
+      "config_sha256": "45ced245ee9313d0f7dae5ab60b0e49c40c185f7d5e481fa86b3b58b0e98091c",
+      "duration_ms": 20669.449,
+      "input_tokens": 7478,
+      "output_tokens": 1445,
+      "cached_input_tokens": 0,
+      "provider_reported_cost": [
+        null,
+        null
+      ],
+      "provider_reported_currency": [
+        null,
+        null
+      ]
+    },
+    {
+      "journal": ".cache/tenderchat/checkpoint-3/disputa-smoke-strong-between-tools.jsonl",
+      "run_id": "strong-api:15.1",
+      "config_sha256": "ac8a7378cf6f87085f968327d0ceaba512d6fb05c9530c60c14601eb03c0178f",
+      "duration_ms": 30028.448,
+      "input_tokens": 7466,
+      "output_tokens": 1539,
+      "cached_input_tokens": 0,
+      "provider_reported_cost": [
+        null,
+        null
+      ],
+      "provider_reported_currency": [
+        null,
+        null
+      ]
+    },
+    {
+      "journal": ".cache/tenderchat/checkpoint-3/disputa-smoke-open-weight.jsonl",
+      "run_id": "open-weight:15.1",
+      "config_sha256": "f3f8137bc4937f518aa0385c431ae3b3524a5687fe8dc2248429d84e096cbcf3",
+      "duration_ms": 21690.917,
+      "input_tokens": 3740,
+      "output_tokens": 2199,
+      "cached_input_tokens": 0,
+      "provider_reported_cost": [
+        0.00063085,
+        0.00079659
+      ],
+      "provider_reported_currency": [
+        null,
+        null
+      ]
+    }
+  ],
+  "assumptions": [
+    "Токены успешного smoke каждой модели на вопросе 15.1 экстраполированы на 18 вопросов этой же модели.",
+    "Ошибки, повторы и кэшированные токены не заложены; max_attempts=1.",
+    "Тарифы USD являются справочными Anthropic и DeepInfra/OpenRouter, а не подтверждёнными списаниями Disputa.",
+    "Численные provider cost для GPT-OSS не использованы: валюта в ответе отсутствует.",
+    "Командный лимит 10 USD взят из сообщения ответственного за курс; текущий остаток не проверен.",
+    "Оценка не является измеренной стоимостью полного набора или прогнозом качества."
+  ],
+  "questions_per_model": 18,
+  "models_selected": 3,
+  "planned_runs": 54,
+  "planned_successful_api_calls": 108,
+  "models": [
+    {
+      "model_id": "cheap-api",
+      "model": "claude-haiku-5-5",
+      "planned_runs": 18,
+      "planned_successful_api_calls": 36,
+      "assumed_input_tokens_per_run": 7478,
+      "assumed_output_tokens_per_run": 1445,
+      "estimated_input_tokens": 134604,
+      "estimated_output_tokens": 26010,
+      "reference_usd_pricing_per_million": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "estimated_cost_usd": 0.0264654,
+      "estimated_cost_rub": 2.171374915,
+      "duration_seconds_extrapolated": 372.050082,
+      "smoke_answer_matches_15_1": true,
+      "smoke_quality_note": "Ответ содержит эталонные 80 % и 85 %."
+    },
+    {
+      "model_id": "strong-api",
+      "model": "claude-sonnet-5-5",
+      "planned_runs": 18,
+      "planned_successful_api_calls": 36,
+      "assumed_input_tokens_per_run": 7466,
+      "assumed_output_tokens_per_run": 1539,
+      "estimated_input_tokens": 134388,
+      "estimated_output_tokens": 27702,
+      "reference_usd_pricing_per_million": {
+        "input": 2,
+        "cached_input": 0.1,
+        "output": 10
+      },
+      "estimated_cost_usd": 0.545796,
+      "estimated_cost_rub": 44.780269457,
+      "duration_seconds_extrapolated": 540.512064,
+      "smoke_answer_matches_15_1": true,
+      "smoke_quality_note": "Ответ содержит эталонные 80 % и 85 %."
+    },
+    {
+      "model_id": "open-weight",
+      "model": "openai/gpt-oss-20b",
+      "planned_runs": 18,
+      "planned_successful_api_calls": 36,
+      "assumed_input_tokens_per_run": 3740,
+      "assumed_output_tokens_per_run": 2199,
+      "estimated_input_tokens": 67320,
+      "estimated_output_tokens": 39582,
+      "reference_usd_pricing_per_million": {
+        "input": 0.03,
+        "cached_input": null,
+        "output": 0.14
+      },
+      "estimated_cost_usd": 0.00756108,
+      "estimated_cost_rub": 0.620354857,
+      "duration_seconds_extrapolated": 390.436506,
+      "smoke_answer_matches_15_1": false,
+      "smoke_quality_note": "Ответ не содержит эталонные 80 % и 85 %; SQL-план привёл к нерелевантному контексту."
+    }
+  ],
+  "total": {
+    "estimated_input_tokens": 336312,
+    "estimated_output_tokens": 93294,
+    "estimated_cost_usd": 0.57982248,
+    "estimated_cost_rub": 47.571999229,
+    "estimated_team_limit_consumption_percent": 5.7982248,
+    "duration_seconds_extrapolated": 1302.998652
+  },
+  "sensitivity": [
+    {
+      "multiplier": 1,
+      "estimated_cost_usd": 0.57982248,
+      "estimated_cost_rub": 47.571999229,
+      "estimated_team_limit_consumption_percent": 5.7982248
+    },
+    {
+      "multiplier": 3,
+      "estimated_cost_usd": 1.73946744,
+      "estimated_cost_rub": 142.715997687,
+      "estimated_team_limit_consumption_percent": 17.3946744
+    },
+    {
+      "multiplier": 10,
+      "estimated_cost_usd": 5.7982248,
+      "estimated_cost_rub": 475.71999229,
+      "estimated_team_limit_consumption_percent": 57.982248
+    }
+  ],
+  "duration_note": "Экстраполяция по одному вопросу на модель; первичная индексация, проверка входных данных и ручная разметка не включены.",
+  "billing_reconciliation": {
+    "source": "Показания страницы Disputa, переданные пользователем; не независимая выписка.",
+    "before_full_run": {
+      "total_spent_usd": 0.035,
+      "remaining_usd": 9.97
+    },
+    "after_full_run": {
+      "total_spent_usd": 0.64,
+      "remaining_usd": 9.36,
+      "limit_usd": 10,
+      "limit_used_percent": 6.4,
+      "projected_period_spend_usd": 0.73
+    },
+    "full_run_spend_delta_usd": 0.605,
+    "estimated_full_run_usd": 0.57982248,
+    "delta_above_estimate_usd": 0.02517752,
+    "delta_above_estimate_percent": 4.342280762,
+    "rounding_note": "Дельта приблизительна: показания интерфейса округлены и включают предыдущие smoke в общем расходе.",
+    "allocation_note": "Общее списание не распределяется между моделями и не устраняет cost_complete=false у 9 запусков open-weight.",
+    "per_token_tariffs_confirmed": false
+  }
+}

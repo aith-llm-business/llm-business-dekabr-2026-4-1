@@ -1,0 +1,254 @@
+{
+  "purchase": "03",
+  "sample": 1,
+  "dialog": "Три связанных вопроса",
+  "review_status": "approved",
+  "provenance": {
+    "documents": "b75afd8cdae3bcd8f66da88553d5cc3b5aa4f691762a2c2832760d3a176c9b1c",
+    "profile_version": "test-01",
+    "profile": "00eab58b74e9e0ff108e9b04e5be89937da46af90afe9499e3bd301d33496452",
+    "fields": "0296b5c95d9ecaf7c3800c8c3f92cea038cf6ab73fee04be1fc36452ea56df78",
+    "restrictions": "deabd98226ef60d5c3892fcc16afbebd199b28168fd2125a4e6e2891f231058b",
+    "source_commit": "c9fe4c5cdcfe111423ba7c6fa57c60ab5a628bc7",
+    "authorship": "Вопросы, промежуточные ответы и эталоны подготовлены с помощью языковой модели по зафиксированным материалам."
+  },
+  "turns": [
+    {
+      "id": "03.1",
+      "question": "Какие работы считаются сопоставимыми по предмету договора при оценке опыта? Подходит ли сопровождение государственной информационной системы?"
+    },
+    {
+      "id": "03.2",
+      "question": "Какой акт берут для проверки давности такого опыта и от какого события отсчитывают пять лет?"
+    },
+    {
+      "id": "03.3",
+      "question": "Что в перечне подтверждающих документов сказано о договоре и актах приёмки? По договорам проекта P01 из нашего реестра проверь только копии договоров и итоговых актов. Что ещё нужно уточнить?"
+    }
+  ],
+  "history_answers": {
+    "03.1": "Да. В перечень входят создание, развитие, модернизация, доработка, сопровождение и обслуживание государственных информационных систем (приложение 5, раздел III).",
+    "03.2": "Последний акт по договору должен быть подписан не ранее чем за пять лет до окончания срока подачи заявок (приложение 5, раздел III)."
+  },
+  "evidence": {
+    "works": {
+      "kind": "document",
+      "document": "03.06",
+      "revision": "a567d6e66b7c76cf33136ee89f24ce93758c69dc103c6d6ee131d24ae0885dc0",
+      "location": {
+        "p": 168,
+        "table": 3,
+        "cell": "D7",
+        "headers": [
+          {
+            "cell": "D2",
+            "text": "Положение о применения критерия оценки, показателя оценки, показателя оценки, детализирующего показатель оценки"
+          }
+        ]
+      },
+      "quote": "- услуги/работы по созданию и/или развитию и/или модернизации и/или доработке и/или сопровождению/обслуживанию государственных (ой) информационных(ой) систем(ы)."
+    },
+    "last_act": {
+      "kind": "document",
+      "document": "03.06",
+      "revision": "a567d6e66b7c76cf33136ee89f24ce93758c69dc103c6d6ee131d24ae0885dc0",
+      "location": {
+        "p": 174,
+        "table": 3,
+        "cell": "D7",
+        "headers": [
+          {
+            "cell": "D2",
+            "text": "Положение о применения критерия оценки, показателя оценки, показателя оценки, детализирующего показатель оценки"
+          }
+        ]
+      },
+      "quote": "Последний акт, составленный при исполнении договора (договоров), должен быть подписан не ранее чем за 5 лет до даты окончания срока подачи заявок."
+    },
+    "contract": {
+      "kind": "document",
+      "document": "03.06",
+      "revision": "a567d6e66b7c76cf33136ee89f24ce93758c69dc103c6d6ee131d24ae0885dc0",
+      "location": {
+        "p": 170,
+        "table": 3,
+        "cell": "D7",
+        "headers": [
+          {
+            "cell": "D2",
+            "text": "Положение о применения критерия оценки, показателя оценки, показателя оценки, детализирующего показатель оценки"
+          }
+        ]
+      },
+      "quote": "исполненный договор (договоры);"
+    },
+    "act": {
+      "kind": "document",
+      "document": "03.06",
+      "revision": "a567d6e66b7c76cf33136ee89f24ce93758c69dc103c6d6ee131d24ae0885dc0",
+      "location": {
+        "p": 171,
+        "table": 3,
+        "cell": "D7",
+        "headers": [
+          {
+            "cell": "D2",
+            "text": "Положение о применения критерия оценки, показателя оценки, показателя оценки, детализирующего показатель оценки"
+          }
+        ]
+      },
+      "quote": "акт (акты) приемки оказанных услуг/работ, составленные при исполнении такого договора (договоров)."
+    },
+    "link_D01": {
+      "kind": "profile",
+      "row": "D01",
+      "values": {
+        "contracts.id": {
+          "value": "D01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "copy_D01": {
+      "kind": "profile",
+      "row": "D01",
+      "values": {
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "kind_D01": {
+      "kind": "profile",
+      "row": "D01",
+      "values": {
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "link_D02": {
+      "kind": "profile",
+      "row": "D02",
+      "values": {
+        "contracts.id": {
+          "value": "D02",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        },
+        "contracts.project_id": {
+          "value": "P01",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "copy_D02": {
+      "kind": "profile",
+      "row": "D02",
+      "values": {
+        "contracts.copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "kind_D02": {
+      "kind": "profile",
+      "row": "D02",
+      "values": {
+        "contracts.acceptance_kind": {
+          "value": "Акт приёмки",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    },
+    "act_D01": {
+      "kind": "profile",
+      "row": "D01",
+      "values": {
+        "contracts.acceptance_copy": {
+          "value": "Да",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      }
+    }
+  },
+  "expected": {
+    "03.1": {
+      "case_type": "типичный",
+      "summary": "К сопоставимым работам относится и сопровождение государственных информационных систем.",
+      "required": [
+        "works"
+      ],
+      "allowed_profile": [],
+      "completeness": {},
+      "gaps": [],
+      "forbidden_sources": [
+        "other_purchase",
+        "superseded_revision",
+        "outside_snapshot"
+      ]
+    },
+    "03.2": {
+      "case_type": "типичный",
+      "summary": "Проверяют дату подписания последнего акта. Граница установлена за пять лет до окончания подачи заявок.",
+      "required": [
+        "last_act"
+      ],
+      "allowed_profile": [],
+      "completeness": {},
+      "gaps": [],
+      "forbidden_sources": [
+        "other_purchase",
+        "superseded_revision",
+        "outside_snapshot"
+      ]
+    },
+    "03.3": {
+      "case_type": "пограничный",
+      "summary": "В перечне указаны исполненный договор и акты приёмки. По D01 обе копии есть. По D02 есть копия договора, итоговый документ указан как акт, но наличие его копии неизвестно. Проверка касается комплекта копий, без вывода о допуске.",
+      "required": [
+        "contract",
+        "act",
+        "link_D01",
+        "copy_D01",
+        "kind_D01",
+        "act_D01",
+        "link_D02",
+        "copy_D02",
+        "kind_D02"
+      ],
+      "allowed_profile": [
+        "contracts.acceptance_copy",
+        "contracts.acceptance_kind",
+        "contracts.copy",
+        "contracts.id",
+        "contracts.project_id"
+      ],
+      "completeness": {
+        "experience": {
+          "value": "Указаны частично",
+          "changed_at": "2026-06-01T10:00:00+03:00"
+        }
+      },
+      "gaps": [
+        {
+          "source": "contracts[D02].acceptance_copy",
+          "detail": "Не указано, есть ли копия итогового акта по D02.",
+          "changed_at": "2026-06-01T10:00:00+03:00",
+          "check": "null_value"
+        }
+      ],
+      "forbidden_sources": [
+        "other_purchase",
+        "superseded_revision",
+        "outside_snapshot"
+      ]
+    }
+  }
+}
