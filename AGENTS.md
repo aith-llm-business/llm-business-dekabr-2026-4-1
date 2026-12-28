@@ -9,6 +9,7 @@
 - Поля и полноту списков сверяй со [структурой профиля](docs/profile-structure.md). [Общие ограничения](docs/participation-restrictions.md) применяй по БП-07.
 - Для [чекпоинта 2](docs/checkpoint-2.md) проверяй [сборку контекста](docs/architecture/context-evaluation.md) до генерации ответа. При приёмке приложения проверь работающий диалог.
 - Код компонента находится в `tenderchat/`, тесты в `tests/`, зафиксированные запросы и результаты в `experiment/`. После [подготовки окружения](experiment/README.md#как-повторить-проверку) выполни `python -m unittest discover -s tests` и `python -m tenderchat`. Сравни новый отчёт с зафиксированным. Держи эталоны отдельно от входа поиска.
+- Для [чекпоинта 3](docs/checkpoint-3.md) полный запуск, журнал и экономика находятся в `tenderchat/checkpoint3/` и `experiment/checkpoint-3/`. Перед платными вызовами сверь [порядок эксперимента](experiment/checkpoint-3/README.md); не запускай их без явного разрешения. Offline-проверка: `python -m tenderchat.checkpoint3 validate`. Эталоны `success-criteria.json` и ручные `reviews.json` не передавай модели.
 - Используй [архитектурные решения по модулям](docs/architecture-inception-canvas.md#7-архитектурные-решения). Если для работы требуется выбрать модель или поставщика, объясни предложение и его последствия.
 
 ## Границы проекта

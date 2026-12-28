@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-28T01:15:17.086642+00:00",
+  "source_sha256": {
+    "disputa-runs.jsonl": "caa95b96e8a52bc1cf942ae4a3a3f652e60f8c033e02712fadab191121643a9f",
+    "disputa-reviews.json": "f7305cf06dad144db2e0e778d872d516e36c78ee394848c412d141a28acd0ef6"
+  },
+  "public_sha256": {
+    "disputa-runs.jsonl": "db1a7adac3e4dbf68df15318925c309ff0b922c1ed87c020773d20350855a9d7",
+    "disputa-reviews.json": "b120cdd2b78b17be468cfdff9ebf4f17139aa94cef14a510a7e64044019e2e88"
+  },
+  "runs": 54,
+  "reviews": 54,
+  "calls": 108,
+  "unique_run_ids": 54,
+  "request_ids_pseudonymized": 108,
+  "transformation": {
+    "calls[].request_id": "redacted-<first 16 hex chars of SHA-256(original request_id)>",
+    "other_fields": "unchanged",
+    "reviews": "unchanged; reviewer Regina retained as the required actual reviewer"
+  },
+  "privacy_audit": {
+    "secret_patterns": 0,
+    "exposed_env_values": 0,
+    "email_phone_passport_snils_and_common_person_name_findings": 0
+  },
+  "source_files_modified": false
+}

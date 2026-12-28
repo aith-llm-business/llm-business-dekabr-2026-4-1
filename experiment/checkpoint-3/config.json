@@ -1,0 +1,159 @@
+{
+  "currency": "RUB",
+  "expected_monthly_solved": 100,
+  "load_assumption": "Учебное допущение для сравнения: 100 решённых задач в месяц. Это не подтверждённый бизнес-прогноз; перед отчётом заменить на согласованную нагрузку.",
+  "pricing_methodology": {
+    "source_currency": "USD",
+    "usd_rub_rate": 82.0458,
+    "rate_date": "2026-12-25",
+    "rate_source_url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=25/12/2026",
+    "formula": "Тариф RUB за 1 млн токенов = тариф USD за 1 млн токенов × 82.0458.",
+    "scope": "Только текстовые входные, кэшированные входные и выходные токены выбранного стандартного endpoint. Веб-поиск и другие платные инструменты не используются."
+  },
+  "models": [
+    {
+      "id": "cheap-api",
+      "label": "Google Gemini 2.5 Flash Lite",
+      "provider": "OpenRouter → Google AI Studio",
+      "model": "google/gemini-2.5-flash-lite",
+      "provider_endpoint": "google-ai-studio",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 1024,
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "order": [
+              "google-ai-studio"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          },
+          "service_tier": "default"
+        }
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing_usd_per_million": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.4
+      },
+      "pricing": {
+        "input_per_million": 8.20458,
+        "cached_input_per_million": 0.820458,
+        "output_per_million": 32.81832
+      },
+      "pricing_source_url": "https://openrouter.ai/api/v1/models/google/gemini-2.5-flash-lite/endpoints",
+      "pricing_checked_at": "2026-12-25",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "strong-api",
+      "label": "Anthropic Claude Sonnet 5.6",
+      "provider": "OpenRouter → Anthropic",
+      "model": "anthropic/claude-sonnet-5.6",
+      "provider_model": "anthropic/claude-sonnet-5.6-20261221",
+      "provider_endpoint": "anthropic",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "max_tokens": 1024,
+        "extra_body": {
+          "reasoning": {
+            "effort": "low",
+            "exclude": true
+          },
+          "provider": {
+            "order": [
+              "anthropic"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          },
+          "service_tier": "default"
+        }
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing_usd_per_million": {
+        "input": 2,
+        "cached_input": 0.1,
+        "output": 10
+      },
+      "pricing": {
+        "input_per_million": 164.0916,
+        "cached_input_per_million": 8.20458,
+        "output_per_million": 820.458
+      },
+      "pricing_source_url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.6/endpoints",
+      "pricing_checked_at": "2026-12-25",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0
+    },
+    {
+      "id": "open-weight",
+      "label": "Qwen3 32B (DeepInfra FP8)",
+      "provider": "OpenRouter → DeepInfra",
+      "model": "qwen/qwen3-32b",
+      "provider_model": "qwen/qwen3-32b-04-28",
+      "provider_endpoint": "deepinfra/fp8",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "timeout_seconds": 120,
+      "max_attempts": 1,
+      "retry_backoff_seconds": 1,
+      "plan_json_mode": true,
+      "parameters": {
+        "temperature": 0,
+        "max_tokens": 1024,
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "order": [
+              "deepinfra/fp8"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          },
+          "service_tier": "default"
+        }
+      },
+      "currency": "RUB",
+      "provider_cost_currency": "USD",
+      "pricing_usd_per_million": {
+        "input": 0.08,
+        "cached_input": null,
+        "output": 0.28
+      },
+      "pricing": {
+        "input_per_million": 6.563664,
+        "cached_input_per_million": null,
+        "output_per_million": 22.972824
+      },
+      "pricing_source_url": "https://openrouter.ai/api/v1/models/qwen/qwen3-32b/endpoints",
+      "pricing_checked_at": "2026-12-25",
+      "fixed_monthly_cost": 0,
+      "external_cost_per_run": 0,
+      "weights_url": "https://huggingface.co/Qwen/Qwen3-32B",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-32B/raw/main/LICENSE",
+      "license": "Apache-2.0",
+      "self_hosting_terms_checked_at": "2026-12-25"
+    }
+  ]
+}

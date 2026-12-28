@@ -19,6 +19,26 @@ python -m tenderchat
 
 Первая команда проверяет код, вторая повторяет замер без сети и платных вызовов. Новый отчёт появится в `.cache/tenderchat/run/report.html`.
 
+## Чекпоинт 3. Экономика LLM-пайплайна
+
+Выполнен полный набор Disputa: **54 запуска и 108 API-вызовов** на одинаковых 18 вопросах для Claude Haiku 5.5, Claude Sonnet 5.5 и open-weight GPT-OSS 20B. Все запуски технически успешны; ручная разметка `solved` подтверждена Regina: **13/18, 14/18 и 5/18** соответственно. Журналы обезличены, а анализ повторно вычисляет квантили и расходы по детализации вызовов.
+
+- [Итоговый отчёт, пример расчёта и график](experiment/checkpoint-3/disputa-final-analysis/report.md) · [Машиночитаемые показатели](experiment/checkpoint-3/disputa-final-analysis/summary.json)
+- [Обезличенный журнал](experiment/checkpoint-3/disputa-runs.jsonl) · [Ручная разметка](experiment/checkpoint-3/disputa-reviews.json)
+- [Фактическая конфигурация Disputa](experiment/checkpoint-3/config.disputa.json) · [Расчётный сервер GPT-OSS 20B](experiment/checkpoint-3/server.gpt-oss-20b.json)
+- [Условия и текущие результаты](docs/checkpoint-3.md) · [Порядок прогона и пересчёта](experiment/checkpoint-3/README.md)
+- [Заранее зафиксированные критерии](experiment/checkpoint-3/success-criteria.json) · [Реализация](tenderchat/checkpoint3/)
+
+Для пилота выбран `cheap-api` через Disputa: 13/18 решённых задач, p50 7,849 с и условные 18,43 RUB/мес при учебной нагрузке 100 решённых задач. Полная стоимость GPT-OSS API рассчитана по фактическим provider cost: 0,02522635 USD или примерно 2,0697 RUB за набор и 41,39 RUB/мес при той же нагрузке. В checkpoint-1 числовой объём не фиксировался, поэтому нагрузка является допущением, а не бизнес-прогнозом. Серверная мощность опирается на опубликованный замер той же модели и GPU, но полный локальный пайплайн физически не измерялся.
+
+Проверка не требует ключей и обращения к API:
+
+```sh
+python -m unittest discover -s tests
+python -m tenderchat.checkpoint3 validate \
+  --config experiment/checkpoint-3/config.disputa.json
+```
+
 ## Бизнес-задача
 
 Собственник небольшой компании по разработке программного обеспечения решает, по каким закупкам стоит готовить заявку. Даже если предмет и цена подходят, в документации могут быть обязательные требования, которым компания не соответствует.
